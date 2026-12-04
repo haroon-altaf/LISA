@@ -290,7 +290,7 @@ class IsmReport:
         def sectors_from_text(text: str) -> tuple[list[str] | None, list[str] | None]:
             try:
                 performance_line = text.split("\n")[-1]
-                grow_line, contract_line = performance_line.split(". ")
+                grow_line, contract_line = re.split(r"\.\s+", performance_line)[:2]
                 pat = "|".join(sectors)
                 grow = re.findall(pat, grow_line)
                 contract = re.findall(pat, contract_line)
